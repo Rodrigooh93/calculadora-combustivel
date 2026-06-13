@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora Etanol x Gasolina</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f4f4;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    margin:0;
+}
+
+.container{
+    background:white;
+    padding:30px;
+    border-radius:12px;
+    box-shadow:0 0 15px rgba(0,0,0,0.2);
+    width:350px;
+}
+
+h1{
+    text-align:center;
+    color:#333;
+    font-size:24px;
+}
+
+label{
+    display:block;
+    margin-top:15px;
+    font-weight:bold;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    border:1px solid #ccc;
+    border-radius:5px;
+    box-sizing:border-box;
+}
+
+button{
+    width:100%;
+    margin-top:20px;
+    padding:12px;
+    border:none;
+    border-radius:5px;
+    background:#007bff;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#0056b3;
+}
+
+.resultado{
+    margin-top:20px;
+    text-align:center;
+    font-size:18px;
+    font-weight:bold;
+}
+
+.info{
+    margin-top:15px;
+    text-align:center;
+    color:#666;
+    font-size:14px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>Etanol ou Gasolina?</h1>
+
+<label>Preço da Gasolina (R$)</label>
+<input type="number" id="gasolina" step="0.01" placeholder="Ex: 6.29">
+
+<label>Preço do Etanol (R$)</label>
+<input type="number" id="etanol" step="0.01" placeholder="Ex: 4.35">
+
+<button onclick="calcular()">Calcular</button>
+
+<div class="resultado" id="resultado"></div>
+
+<div class="info">
+Regra utilizada: se o etanol custar até 70% do valor da gasolina, ele é mais vantajoso.
+</div>
+
+</div>
+
+<script>
+
+function calcular(){
+
+    let gasolina = parseFloat(document.getElementById("gasolina").value);
+    let etanol = parseFloat(document.getElementById("etanol").value);
+
+    if(isNaN(gasolina) || isNaN(etanol)){
+        document.getElementById("resultado").innerHTML =
+        "Preencha os dois valores.";
+        return;
+    }
+
+    let percentual = (etanol / gasolina) * 100;
+
+    if(percentual <= 70){
+        document.getElementById("resultado").innerHTML =
+        `Etanol é mais vantajoso.<br>
+        Relação: ${percentual.toFixed(2)}%`;
+    }
+    else{
+        document.getElementById("resultado").innerHTML =
+        `Gasolina é mais vantajosa.<br>
+        Relação: ${percentual.toFixed(2)}%`;
+    }
+
+}
+
+</script>
+
+</body>
+</html>
